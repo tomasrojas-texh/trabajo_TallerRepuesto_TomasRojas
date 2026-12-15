@@ -1,0 +1,16 @@
+services:
+  oracle-xe:
+    image: gvenzl/oracle-xe
+    container_name: oracle-xe
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: admin123
+      APP_USER: taller
+      APP_USER_PASSWORD: taller123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./sql:/container-entrypoint-initdb.d
+
+volumes:
+  oracle-data:

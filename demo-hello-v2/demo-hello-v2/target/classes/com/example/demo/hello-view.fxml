@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demo.controller.RepuestoController"
+            stylesheets="@style.css"
+            prefWidth="1150" prefHeight="700">
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="390">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <Label text="Datos del repuesto" styleClass="titulo"/>
+
+                <GridPane hgap="10" vgap="8">
+                    <Label text="ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtId" editable="false" promptText="Automático"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione..."
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Descripción" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtDescripcion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Año compatible" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAnio" promptText="Ej: 2008"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Precio" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPrecio" promptText="Ej: 12990"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <CheckBox fx:id="chkOriginal" text="Es original"
+                              GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <VBox fx:id="boxFiltro" spacing="8" visible="false" managed="false">
+                    <CheckBox fx:id="chkReutilizable" text="Es reutilizable"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Tipo de filtro"/>
+                        <ComboBox fx:id="cmbTipoFiltro" promptText="Seleccione..."/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="boxNeumatico" spacing="8" visible="false" managed="false">
+                    <CheckBox fx:id="chkRadial" text="Es radial"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Rodado"/>
+                        <ComboBox fx:id="cmbRodado" promptText="Seleccione..."/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="boxBateria" spacing="8" visible="false" managed="false">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Marca" minWidth="95"/>
+                        <TextField fx:id="txtMarca" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Voltaje (V)" minWidth="95"/>
+                        <TextField fx:id="txtVoltaje" promptText="Ej: 12" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Capacidad (Ah)" minWidth="95"/>
+                        <TextField fx:id="txtCapacidad" promptText="Ej: 45.5" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <CheckBox fx:id="chkSellada" text="Es sellada (libre de mantención)"/>
+                </VBox>
+
+                <Label fx:id="lblMensaje" styleClass="mensaje-error" wrapText="true"/>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnCrear" text="Crear" onAction="#onCrear"/>
+                    <Button fx:id="btnActualizar" text="Actualizar" onAction="#onActualizar" disable="true"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" disable="true"/>
+                    <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="Buscar por ID (muestra el detalle en un Alert)"/>
+                <HBox spacing="8">
+                    <TextField fx:id="txtBuscarId" promptText="ID"/>
+                    <Button fx:id="btnBuscar" text="Buscar por ID" onAction="#onBuscar"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="10"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Repuestos" styleClass="titulo"/>
+                <Button text="Listar / refrescar" onAction="#onListar"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Filtrar"/>
+                <TextField fx:id="txtFiltro" promptText="Por ID, tipo, descripción, detalle o compatibilidad..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TableView fx:id="tablaRepuestos" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="200"/>
+                    <TableColumn fx:id="colOriginal" text="Original" prefWidth="70"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="60"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="90"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="190"/>
+                    <TableColumn fx:id="colCompatibilidad" text="Compatibilidad" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

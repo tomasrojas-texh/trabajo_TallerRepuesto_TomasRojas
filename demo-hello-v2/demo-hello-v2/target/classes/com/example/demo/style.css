@@ -1,0 +1,17 @@
+/* Campo con error de validación */
+.campo-error {
+    -fx-border-color: #d32f2f;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 3;
+}
+
+/* Mensaje de validación debajo del formulario */
+.mensaje-error {
+    -fx-text-fill: #d32f2f;
+    -fx-font-size: 12px;
+}
+
+.titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
